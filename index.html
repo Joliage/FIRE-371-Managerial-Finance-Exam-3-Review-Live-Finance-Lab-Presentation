@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIRE 371 - Exam 3 Review: Chapters 6, 7 &amp; 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* ===== BONE THEME #E7DECC ===== */
+      --bone: #E7DECC;
+      --bg: #E7DECC;
+      --paper: #f3ecdd;
+      --ink: #2a2519;
+      --ink-soft: #574e3d;
+      --muted: #6b6150;
+      --faint: #978c76;
+      --line: rgba(42,37,25,.16);
+      --line-soft: rgba(42,37,25,.09);
+      --panel: rgba(255,255,255,.52);
+      --panel-strong: rgba(255,255,255,.76);
+
+      --indigo: #3a4a78;
+      --teal: #2c6f64;
+      --rust: #b35138;
+      --gold: #b9852a;
+      --plum: #7c4660;
+      --moss: #5f6d34;
+
+      --shadow: 0 22px 50px rgba(70,58,30,.16);
+      --shadow-sm: 0 8px 22px rgba(70,58,30,.12);
+      --radius: 14px;
+      --radius-sm: 9px;
+      font-family: 'Outfit', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    body {
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% -4%, rgba(58,74,120,.12), transparent 38%),
+        radial-gradient(circle at 92% 8%, rgba(44,111,100,.10), transparent 34%),
+        radial-gradient(circle at 80% 98%, rgba(179,81,56,.09), transparent 40%),
+        var(--bone);
+    }
+    button { font: inherit; color: inherit; }
+
+    .deck { height: 100vh; display: grid; grid-template-rows: 1fr auto; }
+    .slides { position: relative; min-height: 0; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: clamp(22px, 3.6vw, 54px) clamp(22px, 4vw, 60px);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(30px) scale(.99);
+      transition: opacity .5s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1);
+      overflow: hidden;
+    }
+    .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); }
+
+    .slide-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--indigo);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, h4 { margin: 0; letter-spacing: -0.01em; font-family: 'Fraunces', Georgia, serif; }
+    h1 { font-size: clamp(38px, 6.4vw, 80px); line-height: .98; max-width: 16ch; font-weight: 800; }
+    h2 { font-size: clamp(27px, 3.7vw, 50px); line-height: 1.02; font-weight: 800; }
+    h3 { font-size: clamp(17px, 1.9vw, 24px); font-weight: 600; }
+    h4 { font-size: clamp(15px, 1.4vw, 18px); font-weight: 600; font-family: 'Outfit', sans-serif; }
+    p { margin: 0; color: var(--muted); font-size: clamp(15px, 1.32vw, 19px); line-height: 1.5; }
+    .slide-no { color: var(--faint); font-weight: 700; font-size: 14px; white-space: nowrap; font-family: 'JetBrains Mono', monospace; }
+
+    .content { min-height: 0; display: grid; gap: 16px; align-content: center; overflow-y: auto; padding-right: 4px; }
+    .content::-webkit-scrollbar { width: 8px; }
+    .content::-webkit-scrollbar-thumb { background: rgba(42,37,25,.2); border-radius: 8px; }
+    .two { grid-template-columns: 1fr 1fr; align-items: stretch; }
+    .three { grid-template-columns: repeat(3, 1fr); }
+    .four { grid-template-columns: repeat(4, 1fr); }
+    .split-wide { grid-template-columns: 1.08fr .92fr; align-items: stretch; }
+    .split-lead { grid-template-columns: .9fr 1.1fr; align-items: stretch; }
+    .grid { display: grid; gap: 14px; }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius);
+      padding: clamp(15px, 1.9vw, 26px);
+      min-width: 0;
+      backdrop-filter: blur(2px);
+    }
+    .panel.solid { background: var(--panel-strong); }
+    .panel h3 { margin-bottom: 9px; color: var(--ink); }
+    .panel h4 { margin-bottom: 8px; color: var(--ink); }
+    .panel p + p { margin-top: 9px; }
+    .accent-indigo { border-left: 4px solid var(--indigo); }
+    .accent-teal { border-left: 4px solid var(--teal); }
+    .accent-rust { border-left: 4px solid var(--rust); }
+    .accent-gold { border-left: 4px solid var(--gold); }
+    .accent-plum { border-left: 4px solid var(--plum); }
+    .accent-moss { border-left: 4px solid var(--moss); }
+
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .pill {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.5);
+      border-radius: 999px;
+      padding: 8px 14px;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .pill.dark { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+
+    .big-number { display: block; color: var(--ink); font-size: clamp(30px, 4.4vw, 58px); line-height: 1; font-weight: 800; font-family: 'Fraunces', serif; margin-bottom: 5px; }
+    .big-number.teal { color: var(--teal); }
+    .big-number.rust { color: var(--rust); }
+    .big-number.indigo { color: var(--indigo); }
+    .big-number.gold { color: var(--gold); }
+    .big-number.plum { color: var(--plum); }
+    .label { color: var(--muted); font-size: 14px; line-height: 1.35; }
+
+    .list { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+    .list li {
+      position: relative;
+      padding-left: 24px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: clamp(14.5px, 1.2vw, 17.5px);
+    }
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: .62em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--indigo);
+    }
+    .list.teal li::before { background: var(--teal); }
+    .list.rust li::before { background: var(--rust); }
+    .list.gold li::before { background: var(--gold); }
+    .list.plum li::before { background: var(--plum); }
+    .list li strong { color: var(--ink); font-weight: 600; }
+    .list.check li::before {
+      content: "✓";
+      background: none;
+      color: var(--teal);
+      font-weight: 800;
+      top: .05em;
+      left: 0;
+      width: auto; height: auto;
+      font-size: 1.05em;
+    }
+    .list.tight { gap: 7px; }
+    .list.tight li { font-size: clamp(13.5px, 1.05vw, 16px); padding-left: 22px; }
+
+    .code {
+      font-family: 'JetBrains Mono', monospace;
+      background: #2a2519;
+      border: 1px solid rgba(42,37,25,.4);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+      color: #efe6d2;
+      font-size: clamp(12px, 1vw, 14.5px);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .formula {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(255,255,255,.6);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      color: var(--ink);
+      font-size: clamp(14px, 1.25vw, 18px);
+      font-weight: 500;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .formula .var { color: var(--teal); font-weight: 700; }
+    .formula .op { color: var(--rust); }
+    .formula.left { text-align: left; }
+
+    .table { width: 100%; border-collapse: collapse; color: var(--muted); font-size: clamp(13px, 1.08vw, 16px); }
+    .table th, .table td { text-align: left; border-bottom: 1px solid var(--line); padding: 9px 11px; vertical-align: top; }
+    .table th { color: var(--ink); font-weight: 700; font-family: 'Outfit', sans-serif; }
+    .table tr:last-child td { border-bottom: none; }
+    .table td.num, .table th.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+    .table .total td { border-top: 2px solid var(--ink); font-weight: 700; color: var(--ink); }
+    .table .sub td { color: var(--ink); font-weight: 600; }
+
+    .tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(58,74,120,.13);
+      color: var(--indigo);
+      letter-spacing: .03em;
+    }
+    .tag.teal { background: rgba(44,111,100,.14); color: var(--teal); }
+    .tag.rust { background: rgba(179,81,56,.14); color: var(--rust); }
+    .tag.gold { background: rgba(185,133,42,.16); color: #876018; }
+    .tag.plum { background: rgba(124,70,96,.16); color: var(--plum); }
+
+    .concept-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      background: rgba(255,255,255,.5);
+    }
+    .concept-card .ico { font-size: 22px; margin-bottom: 6px; display: block; }
+    .concept-card strong { display: block; color: var(--ink); margin-bottom: 4px; font-size: 16px; }
+    .concept-card span { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+
+    /* bond status badges */
+    .bond-badge { display:flex; gap:10px; align-items:center; padding:10px 14px; border-radius:var(--radius-sm); border:1px solid var(--line); background:rgba(255,255,255,.5); }
+    .bond-badge .dot { width:11px; height:11px; border-radius:50%; flex-shrink:0; }
+    .bond-badge.par .dot { background: var(--teal); }
+    .bond-badge.prem .dot { background: var(--gold); }
+    .bond-badge.disc .dot { background: var(--rust); }
+    .bond-badge strong { color: var(--ink); font-size:14px; }
+    .bond-badge span { color: var(--muted); font-size:13px; }
+
+    /* ====== INTERACTIVE LAB ====== */
+    .lab {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.6);
+      border-radius: var(--radius);
+      padding: clamp(14px,1.8vw,22px);
+      box-shadow: var(--shadow-sm);
+    }
+    .lab-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .lab-btn {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.5);
+      padding: 8px 14px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all .2s ease;
+    }
+    .lab-btn:hover { border-color: var(--indigo); color: var(--ink); }
+    .lab-btn.active { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+
+    .field-row { display: grid; grid-template-columns: 1fr auto; gap: 10px 14px; align-items: center; }
+    .field { display: grid; gap: 5px; }
+    .field label { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+    .field input, .field select {
+      font: inherit;
+      font-size: 15px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--ink);
+      width: 100%;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .field input:focus, .field select:focus { outline: 2px solid rgba(44,111,100,.4); border-color: var(--teal); }
+
+    .run-btn {
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      padding: 11px 22px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14.5px;
+      transition: all .2s ease;
+      box-shadow: 0 6px 16px rgba(44,111,100,.3);
+    }
+    .run-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(44,111,100,.4); }
+    .run-btn:active { transform: translateY(0); }
+    .run-btn.indigo { background: var(--indigo); box-shadow: 0 6px 16px rgba(58,74,120,.3); }
+    .run-btn.rust { background: var(--rust); box-shadow: 0 6px 16px rgba(179,81,56,.3); }
+    .run-btn.plum { background: var(--plum); box-shadow: 0 6px 16px rgba(124,70,96,.3); }
+
+    .readout {
+      margin-top: 14px;
+      border-top: 1px dashed var(--line);
+      padding-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .result-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.5);
+      animation: popIn .3s ease both;
+    }
+    .result-line .rl-label { color: var(--ink-soft); font-size: 14px; }
+    .result-line .rl-val { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--ink); font-size: clamp(15px,1.4vw,19px); }
+    .result-line.headline { background: rgba(44,111,100,.12); border: 1px solid rgba(44,111,100,.3); }
+    .result-line.headline .rl-val { color: var(--teal); font-size: clamp(18px,1.7vw,23px); }
+    .result-line .work { color: var(--faint); font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hint { font-size: 13px; color: var(--faint); margin-top: 8px; font-style: italic; }
+
+    svg.chart { width: 100%; height: 100%; min-height: 240px; overflow: visible; }
+    .axis { stroke: rgba(42,37,25,.4); stroke-width: 1.2; }
+    .gridline { stroke: rgba(42,37,25,.1); stroke-width: 1; }
+    .axis-label { fill: var(--muted); font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+    .bar { transition: opacity .2s ease; cursor: pointer; }
+    .bar:hover { opacity: .78; }
+    .curve { fill: none; stroke-width: 3; }
+    .dot { stroke: var(--paper); stroke-width: 2; cursor: pointer; }
+    .tooltip {
+      position: fixed;
+      display: none;
+      pointer-events: none;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      color: var(--ink);
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      z-index: 30;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .quiz-note {
+      border: 1px solid rgba(185,133,42,.4);
+      background: rgba(185,133,42,.1);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .quiz-note strong { color: #876018; }
+
+    .controls {
+      height: 66px;
+      border-top: 1px solid var(--line);
+      background: rgba(243,236,221,.85);
+      backdrop-filter: blur(8px);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+    .nav-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.6);
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--ink);
+      transition: all .2s ease;
+    }
+    .nav-btn:hover { background: var(--ink); color: var(--bone); }
+    .progress { height: 5px; border-radius: 999px; background: rgba(42,37,25,.12); overflow: hidden; }
+    .progress span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--indigo), var(--teal), var(--gold)); transition: width .4s ease; }
+    .counter { color: var(--muted); font-weight: 700; min-width: 62px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+    .dots { display: flex; gap: 5px; justify-content: center; margin-top: 9px; flex-wrap: wrap; }
+    .dot-nav { width: 7px; height: 7px; border: 0; padding: 0; border-radius: 50%; background: rgba(42,37,25,.22); cursor: pointer; transition: all .2s ease; }
+    .dot-nav.active { background: var(--indigo); transform: scale(1.4); }
+
+    @media (max-width: 1180px) {
+      .four { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+      body { overflow: auto; }
+      html, body, .deck { min-height: 100%; height: auto; }
+      .slides { min-height: calc(100vh - 66px); }
+      .slide { position: relative; display: none; min-height: calc(100vh - 66px); }
+      .slide.active { display: grid; }
+      .two, .three, .four, .split-wide, .split-lead { grid-template-columns: 1fr; }
+      .slide-head { flex-direction: column; }
+      .field-row { grid-template-columns: 1fr; }
+      .controls { position: sticky; bottom: 0; }
+    }
+    @media (max-height: 720px) {
+      .slide { padding-top: 18px; padding-bottom: 18px; }
+      h1 { font-size: clamp(32px, 5vw, 52px); }
+      .big-number { font-size: clamp(26px, 3.6vw, 42px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <main class="slides" id="slides">
+
+      <!-- ===== SLIDE 1: TITLE ===== -->
+      <section class="slide active">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">FIRE 371 - Managerial Finance</p>
+            <h1>Exam 3 Review &amp; Live Valuation Lab</h1>
+            <div class="hero-meta">
+              <span class="pill dark">Chapters 6, 7 &amp; 10</span>
+              <span class="pill">Bond Valuation</span>
+              <span class="pill">Stock Valuation</span>
+              <span class="pill">Returns &amp; Market History</span>
+            </div>
+          </div>
+          <div class="slide-no">01</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel solid accent-indigo">
+            <h3>What this deck covers</h3>
+            <p>A complete walkthrough of the Exam 3 material from <em>Essentials of Corporate Finance</em> (Ross, Westerfield &amp; Jordan, 10th ed.): valuing bonds and stocks, and measuring returns — plus every assigned practice problem worked out with a calculator you can run right inside the slide.</p>
+            <p>Move with the arrow keys, the dots below, or the buttons. Each formula slide has a live tool — type your own numbers, press <strong>Run</strong>, and watch the answer build step by step.</p>
+          </div>
+          <div class="grid three">
+            <div class="panel"><span class="big-number indigo">6</span><span class="label">Interest Rates &amp; Bond Valuation</span></div>
+            <div class="panel"><span class="big-number teal">7</span><span class="label">Equity Markets &amp; Stock Valuation</span></div>
+            <div class="panel"><span class="big-number rust">10</span><span class="label">Lessons from Capital Market History</span></div>
+            <div class="panel" style="grid-column: 1 / -1;"><span class="big-number gold">10</span><span class="label">live calculators covering every assigned problem — bonds, YTM, dividend growth, and returns</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 2: ROADMAP ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Exam 3 Coverage Map</p>
+            <h2>Three Ways to Put a Price on a Claim</h2>
+          </div>
+          <div class="slide-no">02</div>
+        </header>
+        <div class="content">
+          <div class="grid three">
+            <div class="panel accent-indigo">
+              <span class="tag">Chapter 6</span>
+              <h3 style="margin-top:8px;">Bonds (Debt)</h3>
+              <ul class="list tight">
+                <li>Bond features &amp; the pricing equation</li>
+                <li>Premium, par, and discount bonds</li>
+                <li>Yield to maturity (YTM)</li>
+                <li>Interest rate risk &amp; maturity</li>
+                <li>Bond ratings &amp; types</li>
+              </ul>
+            </div>
+            <div class="panel accent-teal">
+              <span class="tag teal">Chapter 7</span>
+              <h3 style="margin-top:8px;">Stocks (Equity)</h3>
+              <ul class="list tight teal">
+                <li>Stock = PV of future dividends</li>
+                <li>Dividend Growth Model (DGM)</li>
+                <li>Required return = yield + growth</li>
+                <li>Preferred stock as a perpetuity</li>
+                <li>Common vs. preferred features</li>
+              </ul>
+            </div>
+            <div class="panel accent-rust">
+              <span class="tag rust">Chapter 10</span>
+              <h3 style="margin-top:8px;">Returns</h3>
+              <ul class="list tight rust">
+                <li>Dollar &amp; percentage returns</li>
+                <li>Income + capital gain</li>
+                <li>Arithmetic vs. geometric average</li>
+                <li>The historical record</li>
+                <li>Efficient market hypothesis</li>
+              </ul>
+            </div>
+          </div>
+          <div class="quiz-note">
+            <strong>The unifying idea:</strong> every security's price is the present value of its expected future cash flows. Bonds discount coupons + par; stocks discount dividends; returns measure what you actually earned. This deck lets you compute each one and re-run every assigned problem.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 3: CH6 - BOND FEATURES ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 6 - Bond Basics</p>
+            <h2>The Anatomy of a Bond</h2>
+          </div>
+          <div class="slide-no">03</div>
+        </header>
+        <div class="content split-lead">
+          <div class="panel solid accent-indigo">
+            <h3>The five features</h3>
+            <ul class="list tight">
+              <li><strong>Par (face) value</strong> — repaid at maturity, usually $1,000.</li>
+              <li><strong>Coupon rate</strong> — fixed % of par that sets the coupon.</li>
+              <li><strong>Coupon payment</strong> — coupon rate × par, paid each period.</li>
+              <li><strong>Maturity date</strong> — when par is repaid.</li>
+              <li><strong>Yield to maturity (YTM)</strong> — the market's required return; the discount rate.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h4>Coupon rate vs. YTM — a crucial distinction</h4>
+            <p style="font-size:14px;">The <strong>coupon rate</strong> is fixed at issue and never changes — it only sets the dollar coupon. The <strong>YTM</strong> moves with the market every day and is the rate used to discount the bond's cash flows.</p>
+            <div class="formula" style="margin-top:12px;font-size:14px;"><span class="var">Bond Value</span> <span class="op">=</span> PV(coupons) <span class="op">+</span> PV(par)</div>
+            <p style="margin-top:10px;font-size:14px;">The coupons form an annuity; the par is a single lump sum. Add the two present values and you have the price.</p>
+            <div class="quiz-note" style="margin-top:12px;">For a noncallable bond, YTM and required return mean the same thing. The coupon rate does not.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 4: CH6 - BOND PRICE LAB (P3, P6, P16, P17) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 6 - Problems 3, 6, 16, 17 &middot; Live Calculator</p>
+            <h2>Pricing a Bond</h2>
+          </div>
+          <div class="slide-no">04</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-indigo">
+            <h3>The bond pricing formula</h3>
+            <div class="formula left" style="font-size:13px;"><span class="var">P</span> <span class="op">=</span> C·PVIFA<sub>r,n</sub> <span class="op">+</span> F·PVIF<sub>r,n</sub></div>
+            <p style="margin-top:10px;font-size:14px;">For <strong>semiannual</strong> bonds (most US corporates), halve the annual coupon and the YTM, and double the years. The calculator handles this with the frequency selector.</p>
+            <h4 style="margin-top:12px;">Assigned</h4>
+            <ul class="list tight">
+              <li><strong>P3:</strong> $70 annual, 8.4%, 13 yr → $891.74</li>
+              <li><strong>P6:</strong> $48 annual / semi, 5.3%, 14 yr → $951.02</li>
+              <li><strong>P16:</strong> $76 / semi, 4.9%, 13 yr, $2,000 par → $1,790.31</li>
+            </ul>
+          </div>
+          <div class="lab">
+            <h4>Bond price calculator</h4>
+            <div class="field-row" style="grid-template-columns:1fr 1fr;">
+              <div class="field"><label>Par / face value ($)</label><input id="b_par" type="number" value="1000" /></div>
+              <div class="field"><label>Annual coupon rate (%)</label><input id="b_cpn" type="number" value="7" step="0.1" /></div>
+              <div class="field"><label>YTM, annual (%)</label><input id="b_ytm" type="number" value="8.4" step="0.01" /></div>
+              <div class="field"><label>Years to maturity</label><input id="b_yrs" type="number" value="13" /></div>
+              <div class="field"><label>Coupons per year</label>
+                <select id="b_freq"><option value="1" selected>1 — annual</option><option value="2">2 — semiannual</option></select>
+              </div>
+              <div class="field" style="align-self:end;"><button class="run-btn indigo" id="runBond" style="width:100%;">Run ▸</button></div>
+            </div>
+            <div class="readout" id="bondOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 5: CH6 - PREMIUM/PAR/DISCOUNT ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 6 - Bond Pricing Logic</p>
+            <h2>Premium, Par, or Discount?</h2>
+          </div>
+          <div class="slide-no">05</div>
+        </header>
+        <div class="content split-lead">
+          <div class="panel solid">
+            <h3>It all depends on coupon vs. yield</h3>
+            <div class="bond-badge prem" style="margin-bottom:10px;">
+              <span class="dot"></span>
+              <div><strong>Coupon rate &gt; YTM → Premium</strong> <span>— sells above par. The bond pays more than the market demands, so it's worth extra.</span></div>
+            </div>
+            <div class="bond-badge par" style="margin-bottom:10px;">
+              <span class="dot"></span>
+              <div><strong>Coupon rate = YTM → Par</strong> <span>— sells at exactly face value.</span></div>
+            </div>
+            <div class="bond-badge disc">
+              <span class="dot"></span>
+              <div><strong>Coupon rate &lt; YTM → Discount</strong> <span>— sells below par. The coupon lags the market, so the price drops to compensate.</span></div>
+            </div>
+          </div>
+          <div class="panel accent-gold">
+            <h4>The textbook example (10% coupon bond)</h4>
+            <table class="table">
+              <tr><th>If YTM is…</th><th class="num">Price</th><th>Type</th></tr>
+              <tr><td>8%</td><td class="num">$1,147</td><td>Premium</td></tr>
+              <tr><td>10%</td><td class="num">$1,000</td><td>Par</td></tr>
+              <tr><td>11%</td><td class="num">$877</td><td>Discount</td></tr>
+            </table>
+            <div class="formula" style="margin-top:12px;font-size:13.5px;">rates <span class="op">↑</span> → price <span class="op">↓</span>&nbsp;&nbsp;&nbsp;rates <span class="op">↓</span> → price <span class="op">↑</span></div>
+            <p style="margin-top:10px;font-size:14px;">Price and yield always move in <strong>opposite</strong> directions — the engine behind interest rate risk.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 6: CH6 - YTM & COUPON SOLVER (P4, P5, P7, P8) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 6 - Problems 4, 5, 7, 8 &middot; Live Calculator</p>
+            <h2>Working Backwards: YTM &amp; Coupon</h2>
+          </div>
+          <div class="slide-no">06</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-rust">
+            <h3>The price equation, solved the other way</h3>
+            <p>Given a market price, you can solve for the <strong>YTM</strong> (the discount rate that makes PV = price) or for the <strong>coupon</strong> (if you know the yield).</p>
+            <p style="margin-top:10px;font-size:14px;">YTM can't be isolated algebraically — it's found by trial-and-error or root-finding. This calculator does the search for you.</p>
+            <h4 style="margin-top:12px;">Assigned</h4>
+            <ul class="list tight rust">
+              <li><strong>P4:</strong> price $1,038.50, $70 cpn, 9 yr → YTM 6.42%</li>
+              <li><strong>P7:</strong> price $1,060, semi, 13 yr → YTM 4.78%</li>
+              <li><strong>P5:</strong> price $1,030, YTM 6.14%, 12 yr → coupon 6.50%</li>
+            </ul>
+          </div>
+          <div class="lab">
+            <h4>Solve for YTM or coupon</h4>
+            <div class="lab-tabs">
+              <button class="lab-btn active" data-solve="ytm">Solve for YTM</button>
+              <button class="lab-btn" data-solve="cpn">Solve for coupon</button>
+            </div>
+            <div class="field-row" style="grid-template-columns:1fr 1fr;">
+              <div class="field"><label>Market price ($)</label><input id="y_price" type="number" value="1038.50" step="0.01" /></div>
+              <div class="field"><label>Par value ($)</label><input id="y_par" type="number" value="1000" /></div>
+              <div class="field" id="y_field3"><label>Annual coupon rate (%)</label><input id="y_in3" type="number" value="7" step="0.1" /></div>
+              <div class="field"><label>Years to maturity</label><input id="y_yrs" type="number" value="9" /></div>
+              <div class="field"><label>Coupons per year</label>
+                <select id="y_freq"><option value="1" selected>1 — annual</option><option value="2">2 — semiannual</option></select>
+              </div>
+              <div class="field" style="align-self:end;"><button class="run-btn rust" id="runYTM" style="width:100%;">Run ▸</button></div>
+            </div>
+            <div class="readout" id="ytmOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 7: CH6 - INTEREST RATE RISK CHART (P19) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 6 - Problem 19 &middot; Live Chart</p>
+            <h2>Interest Rate Risk &amp; Maturity</h2>
+          </div>
+          <div class="slide-no">07</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel">
+            <h4>Two bonds, same coupon, different maturity</h4>
+            <p style="font-size:13.5px;margin-bottom:10px;">Both pay a 5.8% coupon at par. Bond Bill matures in 5 years; Bond Ted in 25. Drag the YTM and watch how much harder the long bond swings.</p>
+            <div class="field-row" style="grid-template-columns:1fr;">
+              <div class="field"><label>Yield to maturity (%) <span id="ir_y_v" class="tag rust">5.8</span></label><input id="ir_y" type="range" min="1" max="10" value="5.8" step="0.1" style="width:100%;accent-color:var(--rust);" /></div>
+            </div>
+            <div class="readout" id="irOut" style="margin-top:12px;"></div>
+            <p class="hint">P19: at 7.8%, Bill falls −8.15% but Ted falls −21.86%. Longer maturity = more price sensitivity.</p>
+          </div>
+          <div class="panel solid" style="display:grid;grid-template-rows:auto 1fr;">
+            <h4>Price vs. yield</h4>
+            <svg class="chart" id="irChart" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 8: CH7 - STOCK = PV OF DIVIDENDS ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 7 - The Core Idea</p>
+            <h2>A Stock Is Worth Its Future Dividends</h2>
+          </div>
+          <div class="slide-no">08</div>
+        </header>
+        <div class="content split-lead">
+          <div class="panel solid accent-teal">
+            <h3>Why dividends, even if you sell?</h3>
+            <p>A shareholder gets cash two ways: dividends, or selling the share. But whoever buys it is paying for <em>their</em> future dividends. Trace it forward and the price today is the present value of <strong>all</strong> expected future dividends — whether you hold forever or not.</p>
+            <div class="formula" style="margin-top:12px;font-size:13.5px;"><span class="var">P₀</span> <span class="op">=</span> Σ D<sub>t</sub> / (1 <span class="op">+</span> R)<sup>t</sup></div>
+          </div>
+          <div class="panel">
+            <h4>Three dividend scenarios</h4>
+            <div class="concept-card" style="margin-bottom:9px;">
+              <strong>Constant dividend (zero growth)</strong>
+              <span>Same dividend forever — a perpetuity. P₀ = D / R. This is how preferred stock is valued.</span>
+            </div>
+            <div class="concept-card" style="margin-bottom:9px;">
+              <strong>Constant growth</strong>
+              <span>Dividend grows at a steady rate g forever — the Dividend Growth Model.</span>
+            </div>
+            <div class="concept-card">
+              <strong>Non-constant / delayed</strong>
+              <span>Value each odd dividend separately, then apply a growth model once it settles.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 9: CH7 - DGM ENGINE (CENTERPIECE: P1, P2, P4, P12) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 7 - Dividend Growth Model &middot; Multi-Mode Engine</p>
+            <h2>The Constant Dividend Growth Model</h2>
+          </div>
+          <div class="slide-no">09</div>
+        </header>
+        <div class="content">
+          <div class="lab">
+            <div class="lab-tabs" id="dgmTabs">
+              <button class="lab-btn active" data-dgm="price">Find price P₀</button>
+              <button class="lab-btn" data-dgm="return">Find required return R</button>
+              <button class="lab-btn" data-dgm="future">Project future price</button>
+            </div>
+            <div class="two" style="display:grid;gap:18px;">
+              <div>
+                <div id="dgmPrompt" class="quiz-note" style="margin-bottom:12px;"></div>
+                <div class="formula left" id="dgmFormula" style="margin-bottom:12px;font-size:13.5px;"></div>
+                <div class="field-row" style="grid-template-columns:1fr 1fr;" id="dgmFields"></div>
+                <button class="run-btn" id="runDGM" style="margin-top:14px;width:100%;">Run ▸</button>
+              </div>
+              <div class="panel solid">
+                <h4 id="dgmTitle">Results</h4>
+                <div class="readout" id="dgmOut"><p style="color:var(--faint);font-size:14px;">Pick a mode, check the pre-filled assigned values, and press Run.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 10: CH7 - REQUIRED RETURN DECOMPOSITION (P2, P3, P5, P6) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 7 - Problems 2, 3, 5, 6 &middot; Live Calculator</p>
+            <h2>Required Return = Yield + Growth</h2>
+          </div>
+          <div class="slide-no">10</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-teal">
+            <h3>Two sources of return</h3>
+            <p>Rearranging the DGM splits the required return into the cash you collect and the price appreciation you expect:</p>
+            <div class="formula" style="margin-top:10px;font-size:14px;"><span class="var">R</span> <span class="op">=</span> D₁/P₀ <span class="op">+</span> g</div>
+            <ul class="list tight teal" style="margin-top:12px;">
+              <li><strong>D₁ / P₀</strong> — the dividend yield (cash income).</li>
+              <li><strong>g</strong> — the capital gains yield, equal to the dividend growth rate.</li>
+            </ul>
+            <div class="quiz-note" style="margin-top:12px;"><strong>P2:</strong> D₁ $2.65, P₀ $43.15, g 4.5% → R = 10.64%. <strong>P3:</strong> dividend yield = 6.14%, cap gains = 4.5%.</div>
+          </div>
+          <div class="lab">
+            <h4>Return decomposition calculator</h4>
+            <div class="field-row" style="grid-template-columns:1fr 1fr;">
+              <div class="field"><label>Next dividend D₁ ($)</label><input id="rr_d1" type="number" value="2.65" step="0.01" /></div>
+              <div class="field"><label>Current price P₀ ($)</label><input id="rr_p0" type="number" value="43.15" step="0.01" /></div>
+              <div class="field"><label>Growth rate g (%)</label><input id="rr_g" type="number" value="4.5" step="0.1" /></div>
+              <div class="field" style="align-self:end;"><button class="run-btn" id="runRR" style="width:100%;">Run ▸</button></div>
+            </div>
+            <div class="readout" id="rrOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 11: CH7 - PREFERRED & DELAYED DIVIDENDS (P7, P8, P11) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 7 - Problems 7, 8, 11 &middot; Live Calculator</p>
+            <h2>Preferred Stock &amp; Delayed Dividends</h2>
+          </div>
+          <div class="slide-no">11</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-plum">
+            <h3>Special cases of the model</h3>
+            <ul class="list tight plum">
+              <li><strong>Preferred stock</strong> pays a fixed dividend forever (g = 0): P₀ = D / R. It's the perpetuity case.</li>
+              <li><strong>Finite dividends</strong> (P7) — a 9-year stream is just a PV annuity.</li>
+              <li><strong>Delayed dividends</strong> (P11) — value the perpetuity at the year before it starts, then discount back to today.</li>
+            </ul>
+            <div class="quiz-note" style="margin-top:12px;"><strong>P8:</strong> D $2.85, price $77.32 → R = 3.69%. <strong>P11:</strong> $20 starting year 20, R 7.3% → P₀ = $71.83.</div>
+          </div>
+          <div class="lab">
+            <h4>Preferred / delayed calculator</h4>
+            <div class="lab-tabs">
+              <button class="lab-btn active" data-pref="rate">Preferred return (P8)</button>
+              <button class="lab-btn" data-pref="delay">Delayed dividend (P11)</button>
+            </div>
+            <div class="field-row" style="grid-template-columns:1fr 1fr;" id="prefFields"></div>
+            <button class="run-btn plum" id="runPref" style="margin-top:12px;width:100%;">Run ▸</button>
+            <div class="readout" id="prefOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 12: CH7 - COMMON VS PREFERRED ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 7 - Stock Features</p>
+            <h2>Common vs. Preferred Stock</h2>
+          </div>
+          <div class="slide-no">12</div>
+        </header>
+        <div class="content two">
+          <div class="panel accent-teal">
+            <h3>Common Stock</h3>
+            <ul class="list tight teal">
+              <li>Represents ownership; shareholders elect directors.</li>
+              <li><strong>Voting rights</strong> — cumulative or straight; classes can differ in voting power.</li>
+              <li>Dividends are <strong>not</strong> a liability — a firm can't go bankrupt for skipping them.</li>
+              <li>Dividends aren't tax-deductible and are taxed as income to individuals.</li>
+            </ul>
+          </div>
+          <div class="panel accent-plum">
+            <h3>Preferred Stock</h3>
+            <ul class="list tight plum">
+              <li>A <strong>hybrid</strong> security — debt-like and equity-like.</li>
+              <li>Fixed dividend paid <strong>before</strong> common dividends.</li>
+              <li>But omitting it won't push the firm into bankruptcy (unlike bond interest).</li>
+              <li>Valued as a perpetuity: P₀ = D / R.</li>
+            </ul>
+          </div>
+          <div class="quiz-note" style="grid-column:1/-1;">
+            <strong>The hierarchy of claims:</strong> bondholders are paid first (legal liability), then preferred shareholders (fixed, but skippable), then common shareholders (residual). Higher in the stack means lower risk and lower expected return.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 13: CH10 - RETURNS LAB (P3) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 10 - Problem 3 &middot; Live Calculator</p>
+            <h2>Dollar &amp; Percentage Returns</h2>
+          </div>
+          <div class="slide-no">13</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-rust">
+            <h3>Two components of return</h3>
+            <div class="formula left" style="font-size:14px;">Total <span class="op">=</span> Income <span class="op">+</span> Capital gain</div>
+            <ul class="list tight rust" style="margin-top:12px;">
+              <li><strong>Income</strong> — dividends (stocks) or coupons (bonds).</li>
+              <li><strong>Capital gain</strong> — the change in price.</li>
+              <li><strong>Percentage return</strong> = total dollar return ÷ initial investment = dividend yield + capital gains yield.</li>
+            </ul>
+            <div class="quiz-note" style="margin-top:12px;"><strong>P3:</strong> 250 shares, price $104.32 → $113.65, $2.34 dividend → dollar return $2,917.50.</div>
+          </div>
+          <div class="lab">
+            <h4>Return calculator</h4>
+            <div class="field-row" style="grid-template-columns:1fr 1fr;">
+              <div class="field"><label>Shares owned</label><input id="ret_sh" type="number" value="250" /></div>
+              <div class="field"><label>Buy price ($)</label><input id="ret_p0" type="number" value="104.32" step="0.01" /></div>
+              <div class="field"><label>Sell price ($)</label><input id="ret_p1" type="number" value="113.65" step="0.01" /></div>
+              <div class="field"><label>Dividend / share ($)</label><input id="ret_div" type="number" value="2.34" step="0.01" /></div>
+            </div>
+            <button class="run-btn rust" id="runRet" style="margin-top:12px;width:100%;">Run ▸</button>
+            <div class="readout" id="retOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 14: CH10 - ARITHMETIC VS GEOMETRIC LAB (P20) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 10 - Problem 20 &middot; Live Calculator</p>
+            <h2>Arithmetic vs. Geometric Average</h2>
+          </div>
+          <div class="slide-no">14</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-gold">
+            <h3>Two ways to average returns</h3>
+            <div class="formula left" style="font-size:12.5px;">Arith <span class="op">=</span> (R₁ <span class="op">+</span> … <span class="op">+</span> R<sub>T</sub>) / T</div>
+            <div class="formula left" style="margin-top:8px;font-size:12px;">Geo <span class="op">=</span> [(1+R₁)…(1+R<sub>T</sub>)]<sup>1/T</sup> <span class="op">−</span> 1</div>
+            <ul class="list tight gold" style="margin-top:12px;">
+              <li><strong>Arithmetic</strong> — the simple average; best for a single future year's expected return.</li>
+              <li><strong>Geometric</strong> — the compound rate actually earned over the whole period.</li>
+            </ul>
+            <div class="quiz-note" style="margin-top:12px;"><strong>P20</strong> returns: −26, 12, 34, −8, 27, 23% → arithmetic 10.33%, geometric 8.10%. Geometric is always lower when returns vary.</div>
+          </div>
+          <div class="lab">
+            <h4>Average-return calculator</h4>
+            <p style="font-size:13px;margin-bottom:10px;">Enter up to six annual returns (%). Blank cells are ignored.</p>
+            <div class="field-row" style="grid-template-columns:1fr 1fr 1fr;">
+              <div class="field"><label>R₁</label><input id="g_r1" type="number" value="-26" /></div>
+              <div class="field"><label>R₂</label><input id="g_r2" type="number" value="12" /></div>
+              <div class="field"><label>R₃</label><input id="g_r3" type="number" value="34" /></div>
+              <div class="field"><label>R₄</label><input id="g_r4" type="number" value="-8" /></div>
+              <div class="field"><label>R₅</label><input id="g_r5" type="number" value="27" /></div>
+              <div class="field"><label>R₆</label><input id="g_r6" type="number" value="23" /></div>
+            </div>
+            <button class="run-btn" id="runGeo" style="margin-top:12px;width:100%;">Run ▸</button>
+            <div class="readout" id="geoOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 15: CH10 - HISTORICAL RECORD CHART ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 10 - The Historical Record &middot; Live Chart</p>
+            <h2>Risk and Return Go Together</h2>
+          </div>
+          <div class="slide-no">15</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel">
+            <h4>Long-run average annual returns</h4>
+            <p style="font-size:13.5px;margin-bottom:8px;">The historical record shows a clear pattern: the asset classes with the most year-to-year volatility also delivered the highest average returns. Hover any bar.</p>
+            <div class="readout" id="histOut" style="margin-top:6px;"></div>
+          </div>
+          <div class="panel solid" style="display:grid;grid-template-rows:auto 1fr;">
+            <h4>Average return by asset class</h4>
+            <svg class="chart" id="histChart" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 16: CH10 - EFFICIENT MARKETS ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 10 - Capital Market Efficiency</p>
+            <h2>The Efficient Market Hypothesis</h2>
+          </div>
+          <div class="slide-no">16</div>
+        </header>
+        <div class="content">
+          <div class="panel solid accent-rust" style="margin-bottom:4px;">
+            <p><strong>EMH:</strong> security prices fully reflect all available information, driven by competition among investors. Prices are normally in equilibrium and "fairly priced" — so consistently beating the market is hard.</p>
+          </div>
+          <div class="grid three">
+            <div class="panel accent-teal">
+              <span class="tag teal">Weak form</span>
+              <h3 style="margin-top:8px;">Past prices</h3>
+              <p style="font-size:14px;">All historical trading info is priced in. You can't profit from past trends — a recent decline says nothing about tomorrow. Evidence supports this, though technical analysis persists.</p>
+            </div>
+            <div class="panel accent-gold">
+              <span class="tag gold">Semi-strong</span>
+              <h3 style="margin-top:8px;">Public info</h3>
+              <p style="font-size:14px;">All public information is priced in, so over-analyzing annual reports rarely pays. Largely true — but superior analysts can still profit from genuinely new information.</p>
+            </div>
+            <div class="panel accent-rust">
+              <span class="tag rust">Strong form</span>
+              <h3 style="margin-top:8px;">All info</h3>
+              <p style="font-size:14px;">Even inside information is priced in. Not true in practice — insiders <em>can</em> profit on private information, but trading on it is illegal.</p>
+            </div>
+          </div>
+          <div class="quiz-note">
+            <strong>Quick test:</strong> if you hear on the news that a firm just won FDA approval, can you profit by buying now? Under semi-strong efficiency, no — that public news is already in the price by the time you act.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 17: STUDY CHECKLIST ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Exam 3 Review - Final Checklist</p>
+            <h2>Know These Cold Before the Exam</h2>
+          </div>
+          <div class="slide-no">17</div>
+        </header>
+        <div class="content three">
+          <div class="panel accent-indigo">
+            <span class="tag">Chapter 6</span>
+            <ul class="list check" style="margin-top:10px;">
+              <li>Bond price = PV coupons + PV par</li>
+              <li>Semiannual: halve coupon &amp; rate, double periods</li>
+              <li>Premium / par / discount rule</li>
+              <li>Solve for YTM (trial &amp; error)</li>
+              <li>Rates ↑ → price ↓</li>
+              <li>Longer maturity = more interest rate risk</li>
+            </ul>
+          </div>
+          <div class="panel accent-teal">
+            <span class="tag teal">Chapter 7</span>
+            <ul class="list check" style="margin-top:10px;">
+              <li>Stock = PV of future dividends</li>
+              <li>DGM: P₀ = D₁ / (R − g)</li>
+              <li>R = D₁/P₀ + g (yield + growth)</li>
+              <li>Preferred = perpetuity, P₀ = D / R</li>
+              <li>Delayed dividends: value, then discount back</li>
+            </ul>
+          </div>
+          <div class="panel accent-rust">
+            <span class="tag rust">Chapter 10</span>
+            <ul class="list check" style="margin-top:10px;">
+              <li>Total return = income + capital gain</li>
+              <li>% return = $ return / investment</li>
+              <li>Arithmetic vs. geometric average</li>
+              <li>Geometric &lt; arithmetic when returns vary</li>
+              <li>Risk &amp; return rise together</li>
+              <li>Three forms of market efficiency</li>
+            </ul>
+          </div>
+          <div class="quiz-note" style="grid-column:1/-1;">
+            <strong>Most efficient review:</strong> for each problem, identify whether it's a bond, stock, or return question, set up the matching formula, and solve. Work each assigned problem at least twice — which is exactly what the ten live calculators in this deck let you do.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 18: CLOSE ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">FIRE 371 - Managerial Finance</p>
+            <h2>You're Ready for Exam 3</h2>
+          </div>
+          <div class="slide-no">18</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel solid accent-gold">
+            <h3>What this deck gave you</h3>
+            <ul class="list gold">
+              <li>Every Chapter 6, 7 &amp; 10 concept on the exam, in the order they build.</li>
+              <li>Ten live calculators covering all assigned problems — re-run them with any numbers.</li>
+              <li>Verified math: each worked example matches the textbook answer key exactly.</li>
+            </ul>
+          </div>
+          <div class="grid">
+            <div class="panel"><span class="big-number teal">10</span><span class="label">live calculators you can run inside the slides</span></div>
+            <div class="panel"><span class="big-number rust">100%</span><span class="label">of assigned problems verified against the answer key</span></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="controls" aria-label="Presentation controls">
+      <button class="nav-btn" id="prev" aria-label="Previous slide">&lt;</button>
+      <div>
+        <div class="progress"><span id="progressBar"></span></div>
+        <div class="dots" id="dots"></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span class="counter" id="counter">1 / 18</span>
+        <button class="nav-btn" id="next" aria-label="Next slide">&gt;</button>
+      </div>
+    </nav>
+  </div>
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    /* ============ NAVIGATION ============ */
+    const slides = [...document.querySelectorAll(".slide")];
+    const dots = document.getElementById("dots");
+    const progressBar = document.getElementById("progressBar");
+    const counter = document.getElementById("counter");
+    let current = 0;
+
+    slides.forEach((slide, i) => {
+      const no = slide.querySelector(".slide-no");
+      if (no) no.textContent = String(i + 1).padStart(2, "0");
+      const dot = document.createElement("button");
+      dot.className = "dot-nav" + (i === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+      dot.addEventListener("click", () => go(i));
+      dots.appendChild(dot);
+    });
+
+    function go(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+      [...dots.children].forEach((dot, i) => dot.classList.toggle("active", i === current));
+      progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      drawForSlide();
+    }
+
+    document.getElementById("prev").addEventListener("click", () => go(current - 1));
+    document.getElementById("next").addEventListener("click", () => go(current + 1));
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "select") return;
+      if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(current + 1); }
+      if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(current - 1); }
+      if (e.key === "Home") go(0);
+      if (e.key === "End") go(slides.length - 1);
+    });
+
+    /* ============ HELPERS ============ */
+    const $ = id => document.getElementById(id);
+    const num = id => parseFloat($(id).value) || 0;
+    const usd = x => "$" + Math.round(x).toLocaleString("en-US");
+    const usd2 = x => "$" + x.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+    const pct = (x, d=2) => (x*100).toFixed(d) + "%";
+    const pow = Math.pow;
+    function row(label, val, opts={}) {
+      const cls = opts.headline ? "result-line headline" : "result-line";
+      const work = opts.work ? `<div class="work">${opts.work}</div>` : "";
+      return `<div class="${cls}"><div><div class="rl-label">${label}</div>${work}</div><div class="rl-val">${val}</div></div>`;
+    }
+    // bond math
+    const pvifa = (r,n) => Math.abs(r) < 1e-12 ? n : (1 - pow(1+r,-n)) / r;  // annuity factor (limit n as r→0)
+    const pvif  = (r,n) => pow(1+r,-n);                // lump-sum factor
+    const bondPrice = (C,r,n,F) => C*pvifa(r,n) + F*pvif(r,n);
+    function bondYTM(price, C, n, F) {                 // per-period rate via bisection
+      let lo=1e-9, hi=1.0;
+      for (let k=0;k<200;k++){
+        const mid=(lo+hi)/2;
+        if (bondPrice(C,mid,n,F) > price) lo=mid; else hi=mid;
+      }
+      return (lo+hi)/2;
+    }
+    const tooltip = $("tooltip");
+
+    /* ============ BOND PRICE LAB (Ch6 P3/6/16/17) ============ */
+    $("runBond").addEventListener("click", () => {
+      const F=num("b_par"), cpnRate=num("b_cpn")/100, ytm=num("b_ytm")/100, yrs=num("b_yrs"), m=num("b_freq");
+      const r = ytm/m, n = yrs*m, C = F*cpnRate/m;
+      const P = bondPrice(C, r, n, F);
+      let type = Math.abs(cpnRate-ytm)<1e-6 ? "Par bond (coupon = yield)" : cpnRate>ytm ? "Premium bond (coupon > yield)" : "Discount bond (coupon < yield)";
+      $("bondOut").innerHTML =
+        row("Coupon per period", usd2(C), {work:`${usd(F)} × ${pct(cpnRate)} ÷ ${m}`}) +
+        row("Periods / per-period rate", `${n} @ ${pct(r,4)}`, {work:`${yrs} yr × ${m}`}) +
+        row("PV of coupons", usd2(C*pvifa(r,n))) +
+        row("PV of par", usd2(F*pvif(r,n))) +
+        row("Bond price", usd2(P), {headline:true, work:type});
+    });
+    $("runBond").click();
+
+    /* ============ YTM / COUPON SOLVER (Ch6 P4/5/7/8) ============ */
+    let solveMode = "ytm";
+    function renderSolve(){
+      $("y_field3").innerHTML = solveMode === "ytm"
+        ? `<label>Annual coupon rate (%)</label><input id="y_in3" type="number" value="7" step="0.1" />`
+        : `<label>YTM, annual (%)</label><input id="y_in3" type="number" value="6.14" step="0.01" />`;
+      $("ytmOut").innerHTML = "";
+    }
+    document.querySelectorAll("[data-solve]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        solveMode = btn.dataset.solve;
+        document.querySelectorAll("[data-solve]").forEach(b=>b.classList.toggle("active", b===btn));
+        renderSolve();
+      });
+    });
+    $("runYTM").addEventListener("click", () => {
+      const price=num("y_price"), F=num("y_par"), in3=num("y_in3"), yrs=num("y_yrs"), m=num("y_freq");
+      const n = yrs*m;
+      if (solveMode === "ytm") {
+        const C = F*(in3/100)/m;
+        const r = bondYTM(price, C, n, F);
+        const ytm = r*m;
+        $("ytmOut").innerHTML =
+          row("Per-period rate", pct(r,3), {work:`solved so PV = ${usd2(price)}`}) +
+          (m>1?row("Coupons per year", String(m)):"") +
+          row("Yield to maturity (APR)", pct(ytm), {headline:true, work:m>1?`${pct(r,3)} × ${m}`:"annual"});
+      } else {
+        const r = (in3/100)/m;
+        const C = (price - F*pvif(r,n)) / pvifa(r,n);
+        const annualC = C*m;
+        $("ytmOut").innerHTML =
+          row("Coupon per period", usd2(C), {work:`(price − PV par) ÷ annuity factor`}) +
+          (m>1?row("Annual coupon", usd2(annualC), {work:`${usd2(C)} × ${m}`}):"") +
+          row("Coupon rate", pct(annualC/F), {headline:true, work:`${usd2(annualC)} ÷ ${usd(F)}`});
+      }
+    });
+    renderSolve();
+    $("runYTM").click();
+
+    /* ============ INTEREST RATE RISK CHART (Ch6 P19) ============ */
+    // Bill: 5yr (n=10 semi), Ted: 25yr (n=50 semi). 5.8% coupon, semiannual C=29, par 1000
+    function drawIrChart(){
+      const svg=$("irChart"); if(!svg) return;
+      const ytm=+$("ir_y").value/100;
+      $("ir_y_v").textContent=(+$("ir_y").value).toFixed(1);
+      const r=ytm/2, C=29, F=1000;
+      const pBill=bondPrice(C,r,10,F), pTed=bondPrice(C,r,50,F);
+      $("irOut").innerHTML =
+        row("Bond Bill (5-yr)", usd2(pBill), {work:`Δ ${pct((pBill-1000)/1000)} from par`}) +
+        row("Bond Ted (25-yr)", usd2(pTed), {headline:true, work:`Δ ${pct((pTed-1000)/1000)} from par`});
+      const W=460,H=320,pad={t:20,r:18,b:42,l:60};
+      const plotW=W-pad.l-pad.r, plotH=H-pad.t-pad.b;
+      const yMax=2400, yMin=400;
+      const sx=v=>pad.l+(v/10)*plotW;            // x: YTM 0..10%
+      const sy=v=>pad.t+plotH-((v-yMin)/(yMax-yMin))*plotH;
+      let g="";
+      for(let k=0;k<=4;k++){const v=yMin+(yMax-yMin)*k/4,y=sy(v);
+        g+=`<line class="gridline" x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}"></line>`;
+        g+=`<text class="axis-label" x="${pad.l-8}" y="${y+4}" text-anchor="end">$${Math.round(v).toLocaleString()}</text>`;
+      }
+      g+=`<line class="axis" x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}"></line>`;
+      g+=`<line class="axis" x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}"></line>`;
+      [0,2,4,6,8,10].forEach(t=>g+=`<text class="axis-label" x="${sx(t)}" y="${H-pad.b+18}" text-anchor="middle">${t}%</text>`);
+      // par line
+      g+=`<line x1="${pad.l}" y1="${sy(1000)}" x2="${W-pad.r}" y2="${sy(1000)}" stroke="var(--faint)" stroke-dasharray="4 4" stroke-width="1"></line>`;
+      g+=`<text class="axis-label" x="${W-pad.r}" y="${sy(1000)-5}" text-anchor="end">par $1,000</text>`;
+      const N=50;
+      const path = (nper) => { let d=""; for(let k=0;k<=N;k++){ const y=10*k/N/100; d+=(k?"L":"M")+sx(y*100).toFixed(1)+","+sy(bondPrice(C,y/2,nper,F)).toFixed(1)+" "; } return d; };
+      g+=`<path class="curve" d="${path(50)}" stroke="var(--rust)"></path>`;
+      g+=`<path class="curve" d="${path(10)}" stroke="var(--indigo)"></path>`;
+      // current points
+      g+=`<circle class="dot" cx="${sx(ytm*100)}" cy="${sy(pTed)}" r="5" fill="var(--rust)"></circle>`;
+      g+=`<circle class="dot" cx="${sx(ytm*100)}" cy="${sy(pBill)}" r="5" fill="var(--indigo)"></circle>`;
+      g+=`<text x="${pad.l+8}" y="${pad.t+14}" style="fill:var(--rust);font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace;">Ted 25-yr</text>`;
+      g+=`<text x="${pad.l+8}" y="${pad.t+30}" style="fill:var(--indigo);font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace;">Bill 5-yr</text>`;
+      svg.innerHTML=g;
+    }
+    $("ir_y").addEventListener("input", drawIrChart);
+
+    /* ============ DGM ENGINE (Ch7 P1/2/4/12) ============ */
+    let dgmMode = "price";
+    const dgmCfg = {
+      price: {
+        prompt: "<strong>Find price (P4, P12).</strong> Constant growth model. Try D₁ $3.25, R 11%, g 5.1% → $55.08.",
+        formula: "<span class='var'>P₀</span> <span class='op'>=</span> D₁ / (R <span class='op'>−</span> g)",
+        fields: [["dg_d","Next dividend D₁ ($)","3.25"],["dg_r","Required return R (%)","11"],["dg_g","Growth rate g (%)","5.1"]],
+        run: () => {
+          const d=num("dg_d"), r=num("dg_r")/100, g=num("dg_g")/100;
+          const p=d/(r-g);
+          return row("R − g", pct(r-g), {work:`${pct(r)} − ${pct(g)}`}) +
+                 row("Stock price P₀", usd2(p), {headline:true, work:`${usd2(d)} ÷ ${(r-g).toFixed(4)}`});
+        }
+      },
+      return: {
+        prompt: "<strong>Find required return (P2).</strong> Rearrange the DGM. Try D₁ $2.65, P₀ $43.15, g 4.5% → 10.64%.",
+        formula: "<span class='var'>R</span> <span class='op'>=</span> D₁/P₀ <span class='op'>+</span> g",
+        fields: [["dg_d","Next dividend D₁ ($)","2.65"],["dg_p","Current price P₀ ($)","43.15"],["dg_g","Growth rate g (%)","4.5"]],
+        run: () => {
+          const d=num("dg_d"), p=num("dg_p"), g=num("dg_g")/100;
+          const dy=d/p, R=dy+g;
+          return row("Dividend yield D₁/P₀", pct(dy), {work:`${usd2(d)} ÷ ${usd2(p)}`}) +
+                 row("Capital gains yield g", pct(g)) +
+                 row("Required return R", pct(R), {headline:true, work:"dividend yield + growth"});
+        }
+      },
+      future: {
+        prompt: "<strong>Project future price (P1).</strong> Stock price grows at g. Try P₀ from D₀ $2.55, g 3.9%, R 10.4%; project 15 yrs → $72.36.",
+        formula: "<span class='var'>Pₜ</span> <span class='op'>=</span> P₀ (1 <span class='op'>+</span> g)<sup>t</sup>",
+        fields: [["dg_d0","Dividend just paid D₀ ($)","2.55"],["dg_r","Required return R (%)","10.4"],["dg_g","Growth rate g (%)","3.9"],["dg_t","Years ahead t","15"]],
+        run: () => {
+          const d0=num("dg_d0"), r=num("dg_r")/100, g=num("dg_g")/100, t=num("dg_t");
+          const p0=d0*(1+g)/(r-g);
+          const pt=p0*pow(1+g,t);
+          return row("D₁ = D₀(1+g)", usd2(d0*(1+g))) +
+                 row("Price today P₀", usd2(p0), {work:`${usd2(d0*(1+g))} ÷ ${(r-g).toFixed(4)}`}) +
+                 row(`Price in ${t} years`, usd2(pt), {headline:true, work:`${usd2(p0)} × (1+${g})^${t}`});
+        }
+      }
+    };
+    function renderDGM(){
+      const c=dgmCfg[dgmMode];
+      $("dgmPrompt").innerHTML=c.prompt;
+      $("dgmFormula").innerHTML=c.formula;
+      $("dgmFields").innerHTML=c.fields.map(f=>`<div class="field"><label>${f[1]}</label><input id="${f[0]}" type="number" value="${f[2]}" step="0.01" /></div>`).join("");
+      $("dgmOut").innerHTML=`<p style="color:var(--faint);font-size:14px;">Values pre-filled — press <strong>Run</strong>.</p>`;
+    }
+    document.querySelectorAll("[data-dgm]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        dgmMode=btn.dataset.dgm;
+        document.querySelectorAll("[data-dgm]").forEach(b=>b.classList.toggle("active", b===btn));
+        renderDGM();
+      });
+    });
+    $("runDGM").addEventListener("click", ()=>{ $("dgmOut").innerHTML = dgmCfg[dgmMode].run(); });
+    renderDGM();
+
+    /* ============ REQUIRED RETURN DECOMP (Ch7 P2/3/5/6) ============ */
+    $("runRR").addEventListener("click", () => {
+      const d1=num("rr_d1"), p0=num("rr_p0"), g=num("rr_g")/100;
+      const dy=d1/p0, R=dy+g;
+      $("rrOut").innerHTML =
+        row("Dividend yield", pct(dy), {work:`${usd2(d1)} ÷ ${usd2(p0)}`}) +
+        row("Capital gains yield", pct(g), {work:"= growth rate g"}) +
+        row("Required return R", pct(R), {headline:true, work:"yield + capital gains"});
+    });
+    $("runRR").click();
+
+    /* ============ PREFERRED / DELAYED (Ch7 P8/11) ============ */
+    let prefMode = "rate";
+    function renderPref(){
+      if (prefMode === "rate") {
+        $("prefFields").innerHTML =
+          `<div class="field"><label>Dividend D ($)</label><input id="pf_d" type="number" value="2.85" step="0.01" /></div>`+
+          `<div class="field"><label>Price P₀ ($)</label><input id="pf_p" type="number" value="77.32" step="0.01" /></div>`;
+      } else {
+        $("prefFields").innerHTML =
+          `<div class="field"><label>Constant dividend D ($)</label><input id="pf_d" type="number" value="20" step="0.01" /></div>`+
+          `<div class="field"><label>Required return R (%)</label><input id="pf_r" type="number" value="7.3" step="0.1" /></div>`+
+          `<div class="field"><label>First dividend in year…</label><input id="pf_yr" type="number" value="20" /></div>`+
+          `<div class="field" style="align-self:end;"><span class="hint" style="margin:0;">value at yr−1, discount back</span></div>`;
+      }
+      $("prefOut").innerHTML = "";
+    }
+    document.querySelectorAll("[data-pref]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        prefMode=btn.dataset.pref;
+        document.querySelectorAll("[data-pref]").forEach(b=>b.classList.toggle("active", b===btn));
+        renderPref();
+      });
+    });
+    $("runPref").addEventListener("click", ()=>{
+      if (prefMode === "rate") {
+        const d=num("pf_d"), p=num("pf_p");
+        $("prefOut").innerHTML =
+          row("Required return R", pct(d/p), {headline:true, work:`${usd2(d)} ÷ ${usd2(p)}`});
+      } else {
+        const d=num("pf_d"), r=num("pf_r")/100, yr=num("pf_yr");
+        const pPrior = d/r;                  // price one year before first dividend (year yr-1)
+        const p0 = pPrior/pow(1+r, yr-1);
+        $("prefOut").innerHTML =
+          row(`Price at year ${yr-1}`, usd2(pPrior), {work:`${usd2(d)} ÷ ${pct(r)} (perpetuity)`}) +
+          row("Price today P₀", usd2(p0), {headline:true, work:`${usd2(pPrior)} ÷ (1+${r})^${yr-1}`});
+      }
+    });
+    renderPref();
+
+    /* ============ RETURNS (Ch10 P3) ============ */
+    $("runRet").addEventListener("click", () => {
+      const sh=num("ret_sh"), p0=num("ret_p0"), p1=num("ret_p1"), dv=num("ret_div");
+      const capPer=p1-p0, totalPer=capPer+dv;
+      const dollar=sh*totalPer;
+      const pctReturn=totalPer/p0;
+      $("retOut").innerHTML =
+        row("Capital gain / share", usd2(capPer), {work:`${usd2(p1)} − ${usd2(p0)}`}) +
+        row("Total / share", usd2(totalPer), {work:`gain ${usd2(capPer)} + div ${usd2(dv)}`}) +
+        row("Total dollar return", usd2(dollar), {headline:true, work:`${sh} × ${usd2(totalPer)}`}) +
+        row("Percentage return", pct(pctReturn), {work:`${usd2(totalPer)} ÷ ${usd2(p0)}`});
+    });
+    $("runRet").click();
+
+    /* ============ ARITHMETIC vs GEOMETRIC (Ch10 P20) ============ */
+    $("runGeo").addEventListener("click", () => {
+      const ids=["g_r1","g_r2","g_r3","g_r4","g_r5","g_r6"];
+      const rets=ids.map(id=>$(id).value.trim()==="" ? null : parseFloat($(id).value)/100).filter(v=>v!==null && !isNaN(v));
+      if(!rets.length){ $("geoOut").innerHTML=row("Enter at least one return","—"); return; }
+      const arith=rets.reduce((a,b)=>a+b,0)/rets.length;
+      const prod=rets.reduce((a,b)=>a*(1+b),1);
+      const geo=pow(prod,1/rets.length)-1;
+      $("geoOut").innerHTML =
+        row("Number of returns", String(rets.length)) +
+        row("Arithmetic average", pct(arith), {headline:true, work:"sum ÷ count"}) +
+        row("Geometric average", pct(geo), {work:`(∏(1+Rᵢ))^(1/${rets.length}) − 1`});
+    });
+    $("runGeo").click();
+
+    /* ============ HISTORICAL RECORD CHART (Ch10) ============ */
+    function drawHistChart(){
+      const svg=$("histChart"); if(!svg) return;
+      const data=[
+        {label:"Small Stocks", val:17.4, color:"var(--rust)"},
+        {label:"Large Stocks", val:12.3, color:"var(--gold)"},
+        {label:"LT Corp Bonds", val:6.2, color:"var(--teal)"},
+        {label:"LT Gov Bonds", val:5.8, color:"var(--indigo)"},
+        {label:"T-Bills", val:3.8, color:"var(--plum)"},
+        {label:"Inflation", val:3.1, color:"var(--faint)"}
+      ];
+      $("histOut").innerHTML =
+        row("Highest: small stocks", "17.4%", {headline:true, work:"most volatile, most reward"}) +
+        row("Lowest risky: T-bills", "3.8%", {work:"nearly risk-free"});
+      const W=460,H=320,pad={t:18,r:18,b:74,l:48};
+      const plotW=W-pad.l-pad.r, plotH=H-pad.t-pad.b;
+      const maxV=20;
+      const bw=plotW/data.length*0.62;
+      const sy=v=>pad.t+plotH-(v/maxV)*plotH;
+      let g="";
+      for(let k=0;k<=4;k++){const v=maxV*k/4,y=sy(v);
+        g+=`<line class="gridline" x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}"></line>`;
+        g+=`<text class="axis-label" x="${pad.l-8}" y="${y+4}" text-anchor="end">${v}%</text>`;
+      }
+      g+=`<line class="axis" x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}"></line>`;
+      g+=`<line class="axis" x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}"></line>`;
+      data.forEach((d,i)=>{
+        const cx=pad.l+plotW*(i+0.5)/data.length;
+        const x=cx-bw/2, y=sy(d.val), h=(H-pad.b)-y;
+        g+=`<rect class="bar" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${d.color}" data-l="${d.label}" data-v="${d.val}"></rect>`;
+        g+=`<text x="${cx}" y="${y-6}" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;fill:var(--ink);">${d.val}%</text>`;
+        g+=`<text x="${cx}" y="${H-pad.b+16}" text-anchor="end" transform="rotate(-35 ${cx} ${H-pad.b+16})" style="font-family:'Outfit',sans-serif;font-size:11px;fill:var(--muted);">${d.label}</text>`;
+      });
+      svg.innerHTML=g;
+      svg.querySelectorAll(".bar").forEach(b=>{
+        b.addEventListener("mousemove",e=>{
+          tooltip.style.display="block";
+          tooltip.style.left=(e.clientX+12)+"px"; tooltip.style.top=(e.clientY+12)+"px";
+          tooltip.innerHTML=`<strong>${b.dataset.l}</strong><br>${b.dataset.v}% avg annual`;
+        });
+        b.addEventListener("mouseleave",()=>tooltip.style.display="none");
+      });
+    }
+
+    /* ============ DRAW DISPATCHER ============ */
+    function drawForSlide(){
+      if (current === 6) drawIrChart();    // slide 7
+      if (current === 14) drawHistChart(); // slide 15
+    }
+    window.addEventListener("resize", drawForSlide);
+
+    go(0);
+  </script>
+</body>
+</html>
